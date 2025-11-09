@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-RTL">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Drive Direct Link Generator</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="text-white min-h-screen flex items-center justify-center p-4">
+
+    <main class="w-full max-w-3xl glass-card shadow-2xl p-6 md:p-10">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200 mb-2">
+                G-Drive Link Converter
+            </h1>
+            <p class="text-lg text-blue-100 font-light">
+                Ubah link Google Drive Anda menjadi link download langsung.
+            </p>
+        </div>
+
+        <div class="space-y-6">
+            <div>
+                <label for="linksInput" class="block text-sm font-medium text-blue-50 mb-2">
+                    Masukkan link Anda (bisa dengan nama file di depannya):
+                </label>
+                <textarea 
+                    id="linksInput" 
+                    rows="8"
+                    class="w-full p-4 bg-black bg-opacity-30 border border-white/30 rounded-lg shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all duration-300 resize-none"
+                    placeholder="Contoh 1 (Dengan Nama):
+WALL-E [Rikizstore].7zhttps://drive.google.com/file/d/1a2b...
+
+Contoh 2 (Hanya Link):
+https://drive.google.com/file/d/4d5e..."></textarea>
+            </div>
+            
+            <button 
+                id="convertButton"
+                class="w-full bg-white text-blue-800 font-bold text-lg py-4 px-6 rounded-lg shadow-lg
+                       transform transition-all duration-300 ease-in-out
+                       hover:bg-blue-100 hover:shadow-xl hover:scale-105
+                       active:scale-95 flex items-center justify-center space-x-2">
+                <ion-icon name="flash-outline" class="text-xl"></ion-icon>
+                <span>Ubah Menjadi Direct Link</span>
+            </button>
+        </div>
+
+        <div id="resultsSection" class="mt-10 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                <h2 class="text-2xl font-semibold text-white pb-2">
+                    Hasil Konversi
+                </h2>
+                <button 
+                    id="copyAllButton"
+                    class="hidden py-2 px-4 bg-green-600 hover:bg-green-700 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center space-x-2 text-sm font-medium">
+                    <ion-icon name="copy-outline"></ion-icon>
+                    <span>Salin Semua Hasil</span>
+                </button>
+            </div>
+            
+            <hr class="border-white/20 mb-4">
+
+            <div id="resultsContainer" class="space-y-4">
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
